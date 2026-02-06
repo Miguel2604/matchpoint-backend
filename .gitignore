@@ -1,0 +1,59 @@
+# See https://help.github.com/articles/ignoring-files for more about ignoring files.
+
+# Ignore bundler config.
+/.bundle
+
+# Ignore all environment files (contain secrets)
+.env
+.env.*
+!.env.example
+
+# Ignore all logfiles and tempfiles.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Ignore pidfiles, but keep the directory.
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+
+# Ignore storage files
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+# Ignore master key for decrypting credentials and more.
+/config/master.key
+/config/credentials/*.key
+
+# Ignore uploaded files in development
+/public/uploads
+
+# Ignore node_modules (if using any JS tooling)
+/node_modules
+
+# Ignore vendor bundle
+/vendor/bundle
+
+# Ignore byebug history
+.byebug_history
+
+# Ignore IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Ignore macOS files
+.DS_Store
+
+# Ignore coverage reports
+/coverage/
+
+# Ignore Kamal secrets
+.kamal/secrets
