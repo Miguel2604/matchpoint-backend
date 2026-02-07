@@ -61,6 +61,9 @@ group :development, :test do
   gem "rspec-rails"
   gem "factory_bot_rails"
   gem "faker"
+
+  # Load .env file
+  gem "dotenv-rails"
 end
 
 group :development do
