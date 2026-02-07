@@ -58,5 +58,52 @@ module Types
 
       match.messages.chronological
     end
+
+    # ============================================
+    # Admin Queries
+    # ============================================
+
+    field :admin_users, [ Types::UserType ], null: false, description: "Admin: Get paginated list of all users" do
+      argument :page, Int, required: false, default_value: 1
+      argument :per_page, Int, required: false, default_value: 20
+    end
+
+    def admin_users(page:, per_page:)
+      current_user = context[:current_user]
+
+      unless current_user&.admin?
+        raise GraphQL::ExecutionError, "You must be an admin to perform this action"
+      end
+
+      offset = (page - 1) * per_page
+      User.order(created_at: :desc).limit(per_page).offset(offset)
+    end
+
+    field :admin_user, Types::UserType, null: true, description: "Admin: Get a specific user by ID" do
+      argument :id, ID, required: true
+    end
+
+    def admin_user(id:)
+      current_user = context[:current_user]
+
+      unless current_user&.admin?
+        raise GraphQL::ExecutionError, "You must be an admin to perform this action"
+      end
+
+      User.find_by(id: id)
+    end
+
+    field :admin_analytics, Types::AnalyticsType, null: false, description: "Admin: Get dashboard analytics"
+
+    def admin_analytics
+      current_user = context[:current_user]
+
+      unless current_user&.admin?
+        raise GraphQL::ExecutionError, "You must be an admin to perform this action"
+      end
+
+      # Return an empty object - the AnalyticsType resolvers will compute the values
+      OpenStruct.new
+    end
   end
 end
