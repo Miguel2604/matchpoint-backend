@@ -20,7 +20,7 @@ module Types
 
       excluded_ids = (swiped_ids + matched_ids + [ current_user.id ]).uniq
 
-      users = User.where.not(id: excluded_ids)
+      users = User.where.not(id: excluded_ids).where.not(role: :admin)
 
       case current_user.gender_interest
       when "interested_in_male"
