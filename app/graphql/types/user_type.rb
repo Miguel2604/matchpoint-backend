@@ -14,6 +14,7 @@ module Types
     field :state, String, null: true
     field :country, String, null: true
     field :school, String, null: true
+    field :mobile, String, null: true
     field :role, String, null: false
     field :photos, [ Types::PhotoType ], null: false
     field :primary_photo, Types::PhotoType, null: true
