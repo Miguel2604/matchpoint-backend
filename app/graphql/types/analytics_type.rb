@@ -13,31 +13,37 @@ module Types
     end
 
     def total_users
-      User.count
+      User.where(role: :user).count
     end
 
     def total_matches
-      Match.count
+      regular_user_ids = User.where(role: :user).pluck(:id)
+      Match.where(user1_id: regular_user_ids, user2_id: regular_user_ids).count
     end
 
     def total_messages
-      Message.count
+      regular_user_ids = User.where(role: :user).pluck(:id)
+      Message.where(sender_id: regular_user_ids).count
     end
 
     def total_likes
-      Like.count
+      regular_user_ids = User.where(role: :user).pluck(:id)
+      Like.where(liker_id: regular_user_ids, liked_id: regular_user_ids).count
     end
 
     def users_today
-      User.where("created_at >= ?", Time.current.beginning_of_day).count
+      User.where(role: :user).where("created_at >= ?", Time.current.beginning_of_day).count
     end
 
     def matches_today
-      Match.where("created_at >= ?", Time.current.beginning_of_day).count
+      regular_user_ids = User.where(role: :user).pluck(:id)
+      Match.where(user1_id: regular_user_ids, user2_id: regular_user_ids)
+           .where("created_at >= ?", Time.current.beginning_of_day).count
     end
 
     def most_popular_users(limit:)
-      User.left_joins(:received_likes)
+      User.where(role: :user)
+          .left_joins(:received_likes)
           .group(:id)
           .order("COUNT(likes.id) DESC")
           .limit(limit)
