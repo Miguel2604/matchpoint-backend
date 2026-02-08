@@ -14,6 +14,7 @@ module Mutations
     argument :country, String, required: false
     argument :school, String, required: false
     argument :bio, String, required: false
+    argument :mobile, String, required: false
 
     # Return fields
     field :user, Types::UserType, null: true
@@ -35,6 +36,7 @@ module Mutations
         country: args[:country],
         school: args[:school],
         bio: args[:bio],
+        mobile: args[:mobile],
         role: :user
       )
 
