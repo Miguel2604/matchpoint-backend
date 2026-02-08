@@ -8,6 +8,7 @@ module Types
     field :total_likes, Int, null: false
     field :users_today, Int, null: false
     field :matches_today, Int, null: false
+    field :gender_breakdown, Types::GenderBreakdownType, null: false
     field :most_popular_users, [ Types::PopularUserType ], null: false do
       argument :limit, Int, required: false, default_value: 10
     end
@@ -39,6 +40,15 @@ module Types
       regular_user_ids = User.where(role: :user).pluck(:id)
       Match.where(user1_id: regular_user_ids, user2_id: regular_user_ids)
            .where("created_at >= ?", Time.current.beginning_of_day).count
+    end
+
+    def gender_breakdown
+      counts = User.where(role: :user).group(:gender).count
+      OpenStruct.new(
+        male: counts["male"] || counts[0] || 0,
+        female: counts["female"] || counts[1] || 0,
+        other: counts.except("male", "female", 0, 1).values.sum + counts.fetch(nil, 0)
+      )
     end
 
     def most_popular_users(limit:)
