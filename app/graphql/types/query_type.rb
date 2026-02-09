@@ -24,9 +24,9 @@ module Types
       users = User.where.not(id: excluded_ids).where.not(role: :admin)
 
       case current_user.gender_interest
-      when :interested_in_male
+      when "interested_in_male"
         users = users.where(gender: :male)
-      when :interested_in_female
+      when "interested_in_female"
         users = users.where(gender: :female)
       end
 
