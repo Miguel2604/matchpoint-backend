@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_07_050900) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_09_094400) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -44,6 +44,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_07_050900) do
     t.index ["match_id", "created_at"], name: "index_messages_on_match_id_and_created_at"
     t.index ["match_id"], name: "index_messages_on_match_id"
     t.index ["sender_id"], name: "index_messages_on_sender_id"
+  end
+
+  create_table "passes", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "passed_user_id", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["passed_user_id"], name: "index_passes_on_passed_user_id"
+    t.index ["user_id", "passed_user_id"], name: "index_passes_on_user_id_and_passed_user_id", unique: true
+    t.index ["user_id"], name: "index_passes_on_user_id"
   end
 
   create_table "photos", force: :cascade do |t|
@@ -83,5 +93,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_07_050900) do
   add_foreign_key "matches", "users", column: "user2_id"
   add_foreign_key "messages", "matches"
   add_foreign_key "messages", "users", column: "sender_id"
+  add_foreign_key "passes", "users"
+  add_foreign_key "passes", "users", column: "passed_user_id"
   add_foreign_key "photos", "users"
 end

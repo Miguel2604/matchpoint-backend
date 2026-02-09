@@ -18,6 +18,9 @@ class User < ApplicationRecord
 
   has_many :sent_messages, class_name: "Message", foreign_key: "sender_id", dependent: :destroy
 
+  has_many :passes, dependent: :destroy
+  has_many :passed_users, through: :passes, source: :passed_user
+
   validates :email, presence: true, uniqueness: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :password, length: { minimum: 6 }, if: -> { new_record? || !password.nil? }
   validates :first_name, :last_name, presence: true

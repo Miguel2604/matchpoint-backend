@@ -8,6 +8,7 @@ module Types
 
     # Swiping
     field :create_like, mutation: Mutations::CreateLike
+    field :create_pass, mutation: Mutations::CreatePass
 
     # Messaging
     field :send_message, mutation: Mutations::SendMessage

@@ -15,10 +15,11 @@ module Types
       return [] unless current_user
 
       swiped_ids = Like.where(liker_id: current_user.id).pluck(:liked_id)
+      passed_ids = current_user.passes.pluck(:passed_user_id)
 
       matched_ids = current_user.all_matches.flat_map { |m| [ m.user1_id, m.user2_id ] }
 
-      excluded_ids = (swiped_ids + matched_ids + [ current_user.id ]).uniq
+      excluded_ids = (swiped_ids + passed_ids + matched_ids + [ current_user.id ]).uniq
 
       users = User.where.not(id: excluded_ids).where.not(role: :admin)
 
