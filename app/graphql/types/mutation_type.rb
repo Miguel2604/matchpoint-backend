@@ -15,5 +15,9 @@ module Types
     # Admin
     field :admin_update_user, mutation: Mutations::Admin::UpdateUser
     field :admin_delete_user, mutation: Mutations::Admin::DeleteUser
+
+    field :upload_photo, mutation: Mutations::UploadPhoto
+    field :delete_photo, mutation: Mutations::DeletePhoto
+    field :set_primary_photo, mutation: Mutations::SetPrimaryPhoto
   end
 end
