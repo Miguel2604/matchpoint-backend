@@ -14,6 +14,7 @@ module Types
     field :send_message, mutation: Mutations::SendMessage
 
     # Admin
+    field :admin_create_user, mutation: Mutations::Admin::CreateUser
     field :admin_update_user, mutation: Mutations::Admin::UpdateUser
     field :admin_delete_user, mutation: Mutations::Admin::DeleteUser
 

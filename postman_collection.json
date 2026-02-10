@@ -262,6 +262,38 @@
           }
         },
         {
+          "name": "Create Pass (Swipe Left)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation CreatePass($input: CreatePassInput!) {\n  createPass(input: $input) {\n    success\n    errors\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"passedId\": \"2\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            }
+          }
+        },
+        {
           "name": "Send Message",
           "request": {
             "method": "POST",
@@ -280,6 +312,102 @@
               "graphql": {
                 "query": "mutation SendMessage($input: SendMessageInput!) {\n  sendMessage(input: $input) {\n    message {\n      id\n      content\n      read\n      createdAt\n      sender {\n        id\n        fullName\n      }\n    }\n    errors\n  }\n}",
                 "variables": "{\n  \"input\": {\n    \"matchId\": \"1\",\n    \"content\": \"Hey! Nice to match with you!\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Photo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation UploadPhoto($input: UploadPhotoInput!) {\n  uploadPhoto(input: $input) {\n    photo {\n      id\n      url\n      isPrimary\n      position\n    }\n    errors\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"photo\": null\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Photo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation DeletePhoto($input: DeletePhotoInput!) {\n  deletePhoto(input: $input) {\n    success\n    errors\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"id\": \"1\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Set Primary Photo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation SetPrimaryPhoto($input: SetPrimaryPhotoInput!) {\n  setPrimaryPhoto(input: $input) {\n    photo {\n      id\n      url\n      isPrimary\n      position\n    }\n    errors\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"id\": \"1\"\n  }\n}"
               }
             },
             "url": {
@@ -380,7 +508,7 @@
             "body": {
               "mode": "graphql",
               "graphql": {
-                "query": "query AdminAnalytics {\n  adminAnalytics {\n    totalUsers\n    totalMatches\n    totalMessages\n    totalLikes\n    usersToday\n    matchesToday\n    mostPopularUsers(limit: 5) {\n      id\n      fullName\n      likesReceived\n      primaryPhoto {\n        url\n      }\n    }\n  }\n}",
+                "query": "query AdminAnalytics {\n  adminAnalytics {\n    totalUsers\n    totalMatches\n    totalMessages\n    totalLikes\n    usersToday\n    matchesToday\n    genderBreakdown {\n      male\n      female\n      other\n    }\n    mostPopularUsers(limit: 10) {\n      id\n      fullName\n      likesReceived\n      primaryPhoto {\n        url\n      }\n    }\n  }\n}",
                 "variables": ""
               }
             },
@@ -446,6 +574,70 @@
               "graphql": {
                 "query": "mutation AdminDeleteUser($input: DeleteUserInput!) {\n  adminDeleteUser(input: $input) {\n    success\n    errors\n  }\n}",
                 "variables": "{\n  \"input\": {\n    \"id\": \"999\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Admin - Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation AdminCreateUser($input: CreateUserInput!) {\n  adminCreateUser(input: $input) {\n    user {\n      id\n      email\n      fullName\n      age\n      gender\n      genderInterest\n      role\n      createdAt\n    }\n    errors\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"email\": \"newuser@example.com\",\n    \"password\": \"password123\",\n    \"firstName\": \"New\",\n    \"lastName\": \"User\",\n    \"birthdate\": \"2000-05-20\",\n    \"gender\": \"female\",\n    \"genderInterest\": \"interested_in_male\",\n    \"city\": \"Manila\",\n    \"country\": \"Philippines\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Admin - Get User Matches",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query AdminUserMatches($userId: ID!) {\n  adminUserMatches(userId: $userId) {\n    id\n    user1 {\n      id\n      fullName\n      primaryPhoto {\n        url\n      }\n    }\n    user2 {\n      id\n      fullName\n      primaryPhoto {\n        url\n      }\n    }\n    createdAt\n  }\n}",
+                "variables": "{\n  \"userId\": \"1\"\n}"
               }
             },
             "url": {

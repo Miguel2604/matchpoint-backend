@@ -94,6 +94,23 @@ module Types
       User.find_by(id: id)
     end
 
+    field :admin_user_matches, [Types::MatchType], null: false, description: "Admin: Get all matches for a specific user" do
+      argument :user_id, ID, required: true
+    end
+
+    def admin_user_matches(user_id:)
+      current_user = context[:current_user]
+
+      unless current_user&.admin?
+        raise GraphQL::ExecutionError, "You must be an admin to perform this action"
+      end
+
+      user = User.find_by(id: user_id)
+      return [] unless user
+
+      user.all_matches.order(created_at: :desc)
+    end
+
     field :admin_analytics, Types::AnalyticsType, null: false, description: "Admin: Get dashboard analytics"
 
     def admin_analytics
